@@ -1,0 +1,748 @@
+@use "../variables" as *;
+@use "../mixins" as *;
+
+/* ==========================================================
+   ОБЛАКО_13
+   Header
+   ========================================================== */
+
+.header {
+
+  position: relative;
+  z-index: $z-header;
+
+  width: 100%;
+
+  background: rgba(15, 17, 23, .82);
+
+  border-bottom: 1px solid $border;
+
+  backdrop-filter: blur($blur);
+  -webkit-backdrop-filter: blur($blur);
+
+}
+
+
+/* ==========================================
+   Container
+========================================== */
+
+.header__container {
+
+  min-height: $header-height;
+
+  display: flex;
+
+  align-items: center;
+
+  gap: $space-lg;
+
+}
+
+
+/* ==========================================
+   Logo
+========================================== */
+
+.header__logo {
+
+  display: inline-flex;
+
+  align-items: center;
+
+  flex-shrink: 0;
+
+  transition: $transition;
+
+  &:hover {
+
+    opacity: .85;
+
+    transform: translateY(-1px);
+
+  }
+
+}
+
+
+.header__logo-image {
+
+  display: block;
+
+  width: 150px;
+
+  height: auto;
+
+}
+
+
+/* ==========================================
+   Navigation
+========================================== */
+
+.header__nav {
+
+  display: flex;
+
+  align-items: center;
+
+  gap: $space-lg;
+
+  margin-left: $space-md;
+
+}
+
+
+.header__nav-link {
+
+  position: relative;
+
+  display: inline-flex;
+
+  align-items: center;
+
+  min-height: 40px;
+
+  color: $text-secondary;
+
+  font-size: $font-sm;
+
+  font-weight: $fw-medium;
+
+  white-space: nowrap;
+
+  transition: color $transition;
+
+  &::after {
+
+    content: "";
+
+    position: absolute;
+
+    left: 0;
+
+    right: 0;
+
+    bottom: 2px;
+
+    height: 2px;
+
+    background: $primary;
+
+    border-radius: $radius-round;
+
+    transform: scaleX(0);
+
+    transform-origin: center;
+
+    transition: transform $transition;
+
+  }
+
+  &:hover {
+
+    color: $text-primary;
+
+  }
+
+  &:hover::after {
+
+    transform: scaleX(1);
+
+  }
+
+}
+
+
+/* ==========================================
+   Search
+========================================== */
+
+.header__search {
+
+  position: relative;
+
+  display: flex;
+
+  align-items: center;
+
+  flex: 1;
+
+  min-width: 180px;
+
+  max-width: 420px;
+
+  height: 44px;
+
+  margin-left: auto;
+
+  background: rgba(255, 255, 255, .04);
+
+  border: 1px solid $border;
+
+  border-radius: $radius-round;
+
+  transition:
+          border-color $transition,
+          background $transition,
+          box-shadow $transition;
+
+  &:focus-within {
+
+    background: rgba(255, 255, 255, .06);
+
+    border-color: rgba($primary, .65);
+
+    box-shadow: 0 0 0 3px rgba($primary, .10);
+
+  }
+
+}
+
+
+.search__button {
+
+  @include button-reset;
+
+  @include flex(center, center);
+
+  flex: 0 0 44px;
+
+  width: 44px;
+
+  height: 42px;
+
+  color: $text-muted;
+
+  transition: color $transition;
+
+  &:hover {
+
+    color: $primary;
+
+  }
+
+}
+
+
+.search__icon {
+
+  width: 18px;
+
+  height: 18px;
+
+  fill: none;
+
+  stroke: currentColor;
+
+  stroke-width: 1.8;
+
+  stroke-linecap: round;
+
+  stroke-linejoin: round;
+
+}
+
+
+.search__input {
+
+  width: 100%;
+
+  min-width: 0;
+
+  height: 100%;
+
+  padding: 0 $space-md 0 0;
+
+  color: $text-primary;
+
+  font-size: $font-sm;
+
+  background: transparent;
+
+  border: 0;
+
+  outline: 0;
+
+  &::placeholder {
+
+    color: $text-muted;
+
+  }
+
+}
+
+
+/* ==========================================
+   Header Actions
+========================================== */
+
+.header__actions {
+
+  display: flex;
+
+  align-items: center;
+
+  gap: $space-xs;
+
+  flex-shrink: 0;
+
+}
+
+
+/* ==========================================
+   Action
+========================================== */
+
+.header__action {
+
+  position: relative;
+
+  @include flex(center, center);
+
+  width: 42px;
+
+  height: 42px;
+
+  color: $text-secondary;
+
+  border-radius: $radius-md;
+
+  transition:
+          color $transition,
+          background $transition;
+
+  &:hover {
+
+    color: $text-primary;
+
+    background: rgba(255, 255, 255, .06);
+
+  }
+
+}
+
+
+.header__action-icon {
+
+  width: 21px;
+
+  height: 21px;
+
+  fill: none;
+
+  stroke: currentColor;
+
+  stroke-width: 1.7;
+
+  stroke-linecap: round;
+
+  stroke-linejoin: round;
+
+}
+
+
+/* ==========================================
+   Badge
+========================================== */
+
+.header__action-badge {
+
+  position: absolute;
+
+  top: 3px;
+
+  right: 2px;
+
+  @include flex(center, center);
+
+  min-width: 16px;
+
+  height: 16px;
+
+  padding: 0 4px;
+
+  color: $white;
+
+  background: $primary;
+
+  border: 2px solid $background;
+
+  border-radius: $radius-round;
+
+  font-size: 9px;
+
+  font-weight: $fw-bold;
+
+  line-height: 1;
+
+}
+
+
+/* ==========================================
+   Theme Toggle
+========================================== */
+
+.header__theme {
+
+  @include button-reset;
+
+  @include flex(center, center);
+
+  width: 42px;
+
+  height: 42px;
+
+  color: $text-secondary;
+
+  border-radius: $radius-md;
+
+  transition:
+          color $transition,
+          background $transition;
+
+  &:hover {
+
+    color: $primary;
+
+    background: rgba(255, 255, 255, .06);
+
+  }
+
+}
+
+
+.header__theme-icon {
+
+  width: 19px;
+
+  height: 19px;
+
+  fill: none;
+
+  stroke: currentColor;
+
+  stroke-width: 1.7;
+
+  stroke-linecap: round;
+
+  stroke-linejoin: round;
+
+}
+
+
+/* ==========================================
+   Default Theme State
+========================================== */
+
+.header__theme-icon--moon {
+
+  display: none;
+
+}
+
+
+/* ==========================================
+   Burger
+========================================== */
+
+.header__burger {
+
+  @include button-reset;
+
+  display: none;
+
+  flex-direction: column;
+
+  justify-content: center;
+
+  align-items: center;
+
+  gap: 5px;
+
+  width: 42px;
+
+  height: 42px;
+
+  padding: 10px;
+
+  border-radius: $radius-md;
+
+}
+
+
+.header__burger span {
+
+  display: block;
+
+  width: 20px;
+
+  height: 2px;
+
+  background: $text-primary;
+
+  border-radius: $radius-round;
+
+  transition: $transition;
+
+}
+
+
+/* ==========================================
+   Laptop
+========================================== */
+
+@include laptop {
+
+  .header__container {
+
+    gap: $space-md;
+
+  }
+
+  .header__nav {
+
+    gap: $space-md;
+
+    margin-left: 0;
+
+  }
+
+  .header__nav-link {
+
+    font-size: $font-xs;
+
+  }
+
+  .header__search {
+
+    max-width: 320px;
+
+  }
+
+}
+
+
+/* ==========================================
+   Tablet
+========================================== */
+
+@include tablet {
+
+  .header__container {
+
+    min-height: 76px;
+
+  }
+
+  .header__logo-image {
+
+    width: 135px;
+
+  }
+
+  .header__nav {
+
+    display: none;
+
+  }
+
+  .header__search {
+
+    max-width: none;
+
+  }
+
+  .header__burger {
+
+    display: flex;
+
+  }
+
+}
+
+
+/* ==========================================
+   Mobile
+========================================== */
+
+@include mobile {
+
+  .header__container {
+
+    min-height: 68px;
+
+    gap: $space-sm;
+
+  }
+
+  .header__logo-image {
+
+    width: 120px;
+
+  }
+
+  .header__search {
+
+    position: absolute;
+
+    top: calc(100% + 10px);
+
+    left: $container-padding;
+
+    right: $container-padding;
+
+    width: auto;
+
+    max-width: none;
+
+    margin: 0;
+
+    opacity: 0;
+
+    visibility: hidden;
+
+    transform: translateY(-8px);
+
+    transition:
+            opacity $transition,
+            visibility $transition,
+            transform $transition;
+
+  }
+
+  .header__actions {
+
+    margin-left: auto;
+
+  }
+
+  .header__action {
+
+    width: 38px;
+
+    height: 38px;
+
+  }
+
+  .header__theme {
+
+    width: 38px;
+
+    height: 38px;
+
+  }
+
+}
+
+
+/* ==========================================
+   Small Mobile
+========================================== */
+
+@include mobile-small {
+
+  .header__logo-image {
+
+    width: 105px;
+
+  }
+
+  .header__action:nth-child(1) {
+
+    display: none;
+
+  }
+
+}
+@media (max-width: $mobile) {
+
+  .header__nav {
+
+    position: absolute;
+
+    top: 100%;
+    left: 0;
+    right: 0;
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: $space-xs;
+
+    padding: $space-lg;
+
+    background: $background-secondary;
+
+    border-top: 1px solid $glass-border;
+
+    opacity: 0;
+
+    visibility: hidden;
+
+    transform: translateY(-10px);
+
+    transition:
+            opacity $transition,
+            visibility $transition,
+            transform $transition;
+
+  }
+
+
+  .header--menu-open .header__nav {
+
+    opacity: 1;
+
+    visibility: visible;
+
+    transform: translateY(0);
+
+  }
+
+
+  .header__nav-link {
+
+    width: 100%;
+
+    padding: $space-md;
+
+  }
+
+
+  .header__burger {
+
+    display: flex;
+
+  }
+
+
+  .header--menu-open
+  .header__burger span:nth-child(1) {
+
+    transform:
+            translateY(7px)
+            rotate(45deg);
+
+  }
+
+
+  .header--menu-open
+  .header__burger span:nth-child(2) {
+
+    opacity: 0;
+
+  }
+
+
+  .header--menu-open
+  .header__burger span:nth-child(3) {
+
+    transform:
+            translateY(-7px)
+            rotate(-45deg);
+
+  }
+
+}

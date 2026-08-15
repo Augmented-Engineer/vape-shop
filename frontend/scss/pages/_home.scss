@@ -1,0 +1,730 @@
+@use "../variables" as *;
+@use "../mixins" as *;
+
+/* ==========================================================
+ОБЛАКО_13
+HOME PAGE
+========================================================== */
+
+/* ==========================================
+Hero
+========================================== */
+
+.hero {
+
+  
+  position: relative;
+
+  min-height: 620px;
+
+  display: flex;
+
+  align-items: center;
+
+  overflow: hidden;
+
+  background:
+          radial-gradient(
+                  circle at 75% 40%,
+                  rgba($primary, .20),
+                  transparent 35%
+          ),
+          $background;
+  
+
+}
+
+/* ==========================================
+Hero Background
+========================================== */
+
+.hero__background {
+
+  
+  position: absolute;
+
+  inset: 0;
+
+  z-index: 0;
+
+  overflow: hidden;
+  
+
+}
+
+.hero__background::before {
+
+  
+  content: "";
+
+  position: absolute;
+
+  inset: 0;
+
+  background:
+          linear-gradient(
+                  90deg,
+                  $background 0%,
+                  rgba($background, .92) 35%,
+                  rgba($background, .45) 70%,
+                  rgba($background, .15) 100%
+          );
+
+  z-index: 2;
+  
+
+}
+
+.hero__background::after {
+
+  
+  content: "";
+
+  position: absolute;
+
+  inset: 0;
+
+  background:
+          radial-gradient(
+                  circle at 80% 50%,
+                  rgba($primary, .18),
+                  transparent 40%
+          );
+
+  z-index: 3;
+  
+
+}
+
+.hero__background-image {
+
+  
+  width: 100%;
+
+  height: 100%;
+
+  object-fit: cover;
+
+  object-position: center;
+
+  opacity: .72;
+  
+
+}
+
+/* ==========================================
+Hero Container
+========================================== */
+
+.hero__container {
+
+  
+  position: relative;
+
+  z-index: 5;
+
+  width: 100%;
+
+  padding-top: $space-3xl;
+
+  padding-bottom: $space-3xl;
+  
+
+}
+
+/* ==========================================
+Hero Content
+========================================== */
+
+.hero__content {
+
+  
+  max-width: 680px;
+  
+
+}
+
+/* ==========================================
+Hero Eyebrow
+========================================== */
+
+.hero__eyebrow {
+
+  
+  display: inline-flex;
+
+  align-items: center;
+
+  gap: $space-sm;
+
+  margin-bottom: $space-lg;
+
+  color: $primary-light;
+
+  font-size: $font-xs;
+
+  font-weight: $fw-semibold;
+
+  letter-spacing: .12em;
+
+  text-transform: uppercase;
+  
+
+}
+
+.hero__eyebrow::before {
+
+  
+  content: "";
+
+  width: 28px;
+
+  height: 1px;
+
+  background: currentColor;
+  
+
+}
+
+/* ==========================================
+Hero Title
+========================================== */
+
+.hero__title {
+
+  
+  max-width: 720px;
+
+  margin: 0;
+
+  color: $text-primary;
+
+  font-size: clamp(
+          42px,
+          6vw,
+          76px
+  );
+
+  font-weight: $fw-semibold;
+
+  line-height: 1.02;
+
+  letter-spacing: -.045em;
+  
+
+}
+
+.hero__title-accent {
+
+  
+  color: $primary-light;
+  
+
+}
+
+/* ==========================================
+Hero Description
+========================================== */
+
+.hero__description {
+
+  
+  max-width: 560px;
+
+  margin:
+          $space-xl
+          0
+          0;
+
+  color: $text-secondary;
+
+  font-size: $font-md;
+
+  line-height: 1.7;
+  
+
+}
+
+/* ==========================================
+Hero Actions
+========================================== */
+
+.hero__actions {
+
+  
+  display: flex;
+
+  align-items: center;
+
+  flex-wrap: wrap;
+
+  gap: $space-md;
+
+  margin-top: $space-2xl;
+  
+
+}
+
+/* ==========================================
+Hero Meta
+========================================== */
+
+.hero__meta {
+
+  
+  display: flex;
+
+  align-items: center;
+
+  flex-wrap: wrap;
+
+  gap: $space-xl;
+
+  margin-top: $space-2xl;
+  
+
+}
+
+.hero__meta-item {
+
+  
+  display: flex;
+
+  align-items: center;
+
+  gap: $space-sm;
+
+  color: $text-muted;
+
+  font-size: $font-xs;
+  
+
+}
+
+.hero__meta-icon {
+
+  
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  width: 32px;
+
+  height: 32px;
+
+  color: $primary-light;
+
+  background: rgba($primary, .08);
+
+  border: 1px solid rgba($primary, .15);
+
+  border-radius: $radius-sm;
+  
+
+}
+
+.hero__meta-icon svg {
+
+  
+  width: 16px;
+
+  height: 16px;
+
+  fill: none;
+
+  stroke: currentColor;
+
+  stroke-width: 1.7;
+
+  stroke-linecap: round;
+
+  stroke-linejoin: round;
+  
+
+}
+
+/* ==========================================
+Hero Glow
+========================================== */
+
+.hero__glow {
+
+  
+  position: absolute;
+
+  top: 50%;
+
+  right: 5%;
+
+  width: 420px;
+
+  height: 420px;
+
+  background: rgba($primary, .16);
+
+  border-radius: 50%;
+
+  filter: blur(100px);
+
+  transform: translateY(-50%);
+
+  pointer-events: none;
+  
+
+}
+
+/* ==========================================
+Hero Scroll
+========================================== */
+
+.hero__scroll {
+
+  
+  position: absolute;
+
+  right: $space-xl;
+
+  bottom: $space-xl;
+
+  z-index: 5;
+
+  display: flex;
+
+  align-items: center;
+
+  gap: $space-sm;
+
+  color: $text-muted;
+
+  font-size: $font-xs;
+
+  writing-mode: vertical-rl;
+  
+
+}
+
+.hero__scroll-line {
+
+  
+  width: 1px;
+
+  height: 48px;
+
+  background:
+          linear-gradient(
+                  to bottom,
+                  $primary,
+                  transparent
+          );
+  
+
+}
+
+/* ==========================================
+Hero Light Theme
+========================================== */
+
+[data-theme="light"] {
+
+  
+  .hero {
+
+  background:
+          radial-gradient(
+                  circle at 75% 40%,
+                  rgba($primary, .12),
+                  transparent 35%
+          ),
+          $background;
+
+}
+
+  .hero__background::before {
+
+    background:
+            linear-gradient(
+                    90deg,
+                    $background 0%,
+                    rgba($background, .88) 35%,
+                    rgba($background, .35) 70%,
+                    rgba($background, .08) 100%
+            );
+
+  }
+
+  .hero__background-image {
+
+    opacity: .55;
+
+  }
+  
+
+}
+
+/* ==========================================
+Hero Tablet
+========================================== */
+
+@media (max-width: $tablet) {
+
+  
+  .hero {
+
+  min-height: 560px;
+
+}
+
+  .hero__container {
+
+    padding-top: $space-2xl;
+
+    padding-bottom: $space-2xl;
+
+  }
+
+  .hero__content {
+
+    max-width: 600px;
+
+  }
+
+  .hero__scroll {
+
+    display: none;
+
+  }
+  
+
+}
+
+/* ==========================================
+Hero Mobile
+========================================== */
+
+@media (max-width: $mobile) {
+
+  
+  .hero {
+
+  min-height: 640px;
+
+  align-items: flex-end;
+
+}
+
+  .hero__container {
+
+    padding-top: $space-2xl;
+
+    padding-bottom: $space-2xl;
+
+  }
+
+  .hero__background::before {
+
+    background:
+            linear-gradient(
+                    180deg,
+                    rgba($background, .35) 0%,
+                    rgba($background, .82) 55%,
+                    $background 100%
+            );
+
+  }
+
+  .hero__background-image {
+
+    object-position: 65% center;
+
+    opacity: .6;
+
+  }
+
+  .hero__content {
+
+    max-width: none;
+
+  }
+
+  .hero__title {
+
+    font-size: clamp(
+            38px,
+            12vw,
+            54px
+    );
+
+  }
+
+  .hero__description {
+
+    margin-top: $space-lg;
+
+    font-size: $font-sm;
+
+  }
+
+  .hero__actions {
+
+    flex-direction: column;
+
+    align-items: stretch;
+
+    margin-top: $space-xl;
+
+  }
+
+  .hero__actions .button {
+
+    width: 100%;
+
+  }
+
+  .hero__meta {
+
+    gap: $space-md;
+
+    margin-top: $space-xl;
+
+  }
+  
+
+}
+
+/* ==========================================
+Reduced Motion
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+  
+  .hero__glow {
+
+  filter: none;
+
+}
+  
+
+}
+/* ==========================================================
+Sections
+========================================================== */
+
+.section {
+
+  
+  padding:
+          $space-3xl
+          0;
+  
+
+}
+
+.categories-section {
+
+  
+  position: relative;
+  
+
+}
+
+.section__header {
+
+  
+  display: flex;
+
+  align-items: flex-end;
+
+  justify-content: space-between;
+
+  gap: $space-xl;
+
+  margin-bottom: $space-2xl;
+  
+
+}
+
+.section__header .section__eyebrow {
+
+  
+  display: block;
+
+  margin-bottom: $space-sm;
+  
+
+}
+
+.section__header .section__title {
+
+  
+  margin: 0;
+
+  font-size: clamp(
+          28px,
+          4vw,
+          44px
+  );
+  
+
+}
+
+@media (max-width: $mobile) {
+
+  
+  .section {
+
+  padding:
+          $space-2xl
+          0;
+
+}
+
+  .section__header {
+
+    align-items: flex-start;
+
+    flex-direction: column;
+
+    margin-bottom: $space-xl;
+
+  }
+
+  .section__header .button {
+
+    width: 100%;
+
+  }
+  
+
+}
+/* ==========================================================
+   Products Sections
+   ========================================================== */
+
+.products-section {
+
+  position: relative;
+
+}
+
+
+.products-section--popular {
+
+  background:
+          linear-gradient(
+                  180deg,
+                  transparent 0%,
+                  rgba($primary, .025) 50%,
+                  transparent 100%
+          );
+
+}
+
+
+.products-section + .products-section {
+
+  padding-top: $space-2xl;
+
+}

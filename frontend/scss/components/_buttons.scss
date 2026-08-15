@@ -1,0 +1,410 @@
+@use "../variables" as *;
+@use "../mixins" as *;
+
+/* ==========================================================
+ОБЛАКО_13
+Buttons
+========================================================== */
+
+/* ==========================================
+Base Button
+========================================== */
+
+.button {
+
+  
+  @include button-reset;
+  @include flex(center, center);
+
+  position: relative;
+
+  min-height: 44px;
+
+  padding: 0 $space-lg;
+
+  gap: $space-sm;
+
+  color: $text-primary;
+
+  background: transparent;
+
+  border: 1px solid transparent;
+
+  border-radius: $radius-md;
+
+  font-family: inherit;
+
+  font-size: $font-sm;
+
+  font-weight: $fw-medium;
+
+  line-height: 1;
+
+  white-space: nowrap;
+
+  transition:
+          color $transition,
+          background $transition,
+          border-color $transition,
+          box-shadow $transition,
+          transform $transition;
+
+  &:disabled,
+  &.is-disabled {
+
+    cursor: not-allowed;
+
+    opacity: .5;
+
+    pointer-events: none;
+
+  }
+  
+
+}
+
+/* ==========================================
+Primary
+========================================== */
+
+.button--primary {
+
+  
+  color: $white;
+
+  background: $primary;
+
+  border-color: $primary;
+
+  box-shadow:
+          0 6px 20px rgba($primary, .18);
+
+  &:hover {
+
+    background: $primary-hover;
+
+    border-color: $primary-hover;
+
+    box-shadow:
+            0 8px 26px rgba($primary, .28);
+
+    transform: translateY(-1px);
+
+  }
+
+  &:active {
+
+    transform: translateY(0);
+
+    box-shadow:
+            0 4px 14px rgba($primary, .18);
+
+  }
+  
+
+}
+
+/* ==========================================
+Secondary
+========================================== */
+
+.button--secondary {
+
+  
+  color: $text-primary;
+
+  background: $surface;
+
+  border-color: $border;
+
+  &:hover {
+
+    background: $surface-hover;
+
+    border-color: $border-hover;
+
+  }
+  
+
+}
+
+/* ==========================================
+Outline
+========================================== */
+
+.button--outline {
+
+  
+  color: $primary;
+
+  background: transparent;
+
+  border-color: rgba($primary, .45);
+
+  &:hover {
+
+    color: $white;
+
+    background: rgba($primary, .12);
+
+    border-color: $primary;
+
+  }
+  
+
+}
+
+/* ==========================================
+Ghost
+========================================== */
+
+.button--ghost {
+
+  
+  color: $text-secondary;
+
+  background: transparent;
+
+  border-color: transparent;
+
+  &:hover {
+
+    color: $text-primary;
+
+    background: $surface;
+
+  }
+  
+
+}
+
+/* ==========================================
+Danger
+========================================== */
+
+.button--danger {
+
+  
+  color: $white;
+
+  background: $danger;
+
+  border-color: $danger;
+
+  &:hover {
+
+    filter: brightness(1.08);
+
+    box-shadow:
+            0 6px 20px rgba($danger, .2);
+
+  }
+  
+
+}
+
+/* ==========================================
+Sizes
+========================================== */
+
+.button--small {
+
+  
+  min-height: 36px;
+
+  padding: 0 $space-md;
+
+  font-size: $font-xs;
+
+  border-radius: $radius-sm;
+  
+
+}
+
+.button--large {
+
+  
+  min-height: 52px;
+
+  padding: 0 $space-xl;
+
+  font-size: $font-md;
+
+  border-radius: $radius-lg;
+  
+
+}
+
+/* ==========================================
+Full Width
+========================================== */
+
+.button--full {
+
+  
+  width: 100%;
+  
+
+}
+
+/* ==========================================
+Icon Button
+========================================== */
+
+.button--icon {
+
+  
+  width: 44px;
+
+  min-width: 44px;
+
+  padding: 0;
+  
+
+}
+
+.button--icon.button--small {
+
+  
+  width: 36px;
+
+  min-width: 36px;
+  
+
+}
+
+.button--icon.button--large {
+
+  
+  width: 52px;
+
+  min-width: 52px;
+  
+
+}
+
+/* ==========================================
+Button Icon
+========================================== */
+
+.button__icon {
+
+  
+  @include flex(center, center);
+
+  flex-shrink: 0;
+
+  width: 18px;
+
+  height: 18px;
+
+  fill: none;
+
+  stroke: currentColor;
+
+  stroke-width: 1.8;
+
+  stroke-linecap: round;
+
+  stroke-linejoin: round;
+  
+
+}
+
+.button--small .button__icon {
+
+  
+  width: 16px;
+
+  height: 16px;
+  
+
+}
+
+.button--large .button__icon {
+
+  
+  width: 20px;
+
+  height: 20px;
+  
+
+}
+
+/* ==========================================
+Loading
+========================================== */
+
+.button.is-loading {
+
+  
+  color: transparent;
+
+  pointer-events: none;
+  
+
+}
+
+.button.is-loading::after {
+
+  
+  content: "";
+
+  position: absolute;
+
+  width: 18px;
+
+  height: 18px;
+
+  border: 2px solid rgba(255, 255, 255, .35);
+
+  border-top-color: currentColor;
+
+  border-radius: 50%;
+
+  animation: button-spin .7s linear infinite;
+  
+
+}
+
+@keyframes button-spin {
+
+
+from {
+
+  transform: rotate(0deg);
+
+}
+
+to {
+
+  transform: rotate(360deg);
+
+}
+
+
+}
+
+/* ==========================================
+Mobile
+========================================== */
+
+@media (max-width: $mobile) {
+
+  
+  .button {
+
+  min-height: 42px;
+
+  padding: 0 $space-md;
+
+}
+
+  .button--large {
+
+    min-height: 48px;
+
+  }
+  
+
+}

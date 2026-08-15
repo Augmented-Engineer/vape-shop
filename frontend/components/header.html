@@ -1,0 +1,241 @@
+<header class="header">
+
+
+    <div class="header__container container">
+
+        <!-- Логотип -->
+        <a
+                href="home.html"
+                class="header__logo"
+                aria-label="ОБЛАКО_13 — главная страница"
+        >
+            <img
+                    src="../images/logo/logo.svg"
+                    alt="ОБЛАКО_13"
+                    class="header__logo-image"
+            >
+        </a>
+
+
+        <!-- Основная навигация -->
+        <nav
+                class="header__nav"
+                aria-label="Основная навигация"
+        >
+
+            <a
+                    href="catalog.html"
+                    class="header__nav-link"
+            >
+                Каталог
+            </a>
+
+            <a
+                    href="home.html#new-products"
+                    class="header__nav-link"
+            >
+                Новинки
+            </a>
+
+            <a
+                    href="home.html#popular-products"
+                    class="header__nav-link"
+            >
+                Популярное
+            </a>
+
+            <a
+                    href="stores.html"
+                    class="header__nav-link"
+            >
+                Магазины
+            </a>
+
+        </nav>
+
+
+        <!-- Поиск -->
+        <form
+                class="header__search search"
+                id="header-search"
+                role="search"
+        >
+
+            <button
+                    type="submit"
+                    class="search__button"
+                    aria-label="Найти"
+            >
+
+                <svg
+                        class="search__icon"
+                        viewBox="0 0 24 24"
+                        aria-hidden="true"
+                >
+                    <circle
+                            cx="11"
+                            cy="11"
+                            r="7"
+                    />
+
+                    <path
+                            d="m20 20-4-4"
+                    />
+                </svg>
+
+            </button>
+
+            <input
+                    type="search"
+                    class="search__input"
+                    name="search"
+                    placeholder="Поиск товаров..."
+                    autocomplete="off"
+            >
+
+        </form>
+
+
+        <!-- Действия -->
+        <div class="header__actions">
+
+            <!-- Избранное -->
+            <a
+                    href="favorites.html"
+                    class="header__action"
+                    aria-label="Избранное"
+            >
+
+                <svg
+                        class="header__action-icon"
+                        viewBox="0 0 24 24"
+                        aria-hidden="true"
+                >
+                    <path
+                            d="M20.8 8.6c0-2.6-2-4.6-4.5-4.6-1.5 0-2.9.7-3.8 1.9C11.6 4.7 10.2 4 8.7 4 6.2 4 4.2 6 4.2 8.6c0 4.6 8.3 10.2 8.3 10.2s8.3-5.6 8.3-10.2Z"
+                    />
+                </svg>
+
+                <span
+                        class="header__action-badge"
+                        data-favorites-count
+                >
+                0
+            </span>
+
+            </a>
+
+
+            <!-- Корзина -->
+            <button
+                    type="button"
+                    class="header__action"
+                    aria-label="Корзина"
+                    data-cart-button
+            >
+
+                <svg
+                        class="header__action-icon"
+                        viewBox="0 0 24 24"
+                        aria-hidden="true"
+                >
+                    <path
+                            d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.8a2 2 0 0 0 1.9-1.4L21 8H6"
+                    />
+
+                    <circle
+                            cx="10"
+                            cy="20"
+                            r="1"
+                    />
+
+                    <circle
+                            cx="18"
+                            cy="20"
+                            r="1"
+                    />
+
+                </svg>
+
+                <span
+                        class="header__action-badge"
+                        data-cart-count
+                >
+                0
+            </span>
+
+            </button>
+
+
+            <!-- Переключатель темы -->
+            <button
+                    type="button"
+                    class="header__theme"
+                    aria-label="Переключить тему"
+                    data-theme-toggle
+            >
+
+                <!-- Иконка солнца -->
+                <svg
+                        class="header__theme-icon header__theme-icon--sun"
+                        viewBox="0 0 24 24"
+                        aria-hidden="true"
+                >
+
+                    <circle
+                            cx="12"
+                            cy="12"
+                            r="4"
+                    />
+
+                    <path
+                            d="M12 2v2
+                           M12 20v2
+                           M4.93 4.93l1.42 1.42
+                           M17.65 17.65l1.42 1.42
+                           M2 12h2
+                           M20 12h2
+                           M4.93 19.07l1.42-1.42
+                           M17.65 6.35l1.42-1.42"
+                    />
+
+                </svg>
+
+
+                <!-- Иконка луны -->
+                <svg
+                        class="header__theme-icon header__theme-icon--moon"
+                        viewBox="0 0 24 24"
+                        aria-hidden="true"
+                >
+
+                    <path
+                            d="M21 12.8A8.5 8.5 0 0 1 11.2 3
+                           a8.5 8.5 0 1 0 9.8 9.8Z"
+                    />
+
+                </svg>
+
+            </button>
+
+
+            <!-- Мобильное меню -->
+            <button
+                    type="button"
+                    class="header__burger"
+                    aria-label="Открыть меню"
+                    aria-expanded="false"
+                    data-menu-toggle
+            >
+
+                <span></span>
+                <span></span>
+                <span></span>
+
+            </button>
+
+        </div>
+
+    </div>
+
+</header>

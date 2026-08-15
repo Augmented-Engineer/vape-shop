@@ -1,0 +1,98 @@
+<article class="product-card">
+
+    <div class="product-card__image">
+
+        <a
+                href="{{url}}"
+                class="product-card__image-link"
+        >
+
+            <img
+                    src="{{image}}"
+                    alt="{{name}}"
+                    class="product-card__image-element"
+                    loading="lazy"
+            >
+
+        </a>
+
+
+        <button
+                type="button"
+                class="product-card__favorite"
+                aria-label="Добавить {{name}} в избранное"
+                aria-pressed="false"
+                data-favorite="{{id}}"
+        >
+
+            <svg
+                    viewBox="0 0 24 24"
+                    aria-hidden="true"
+            >
+                <path
+                        d="M20.8 8.6c0-2.6-2-4.6-4.5-4.6-1.5 0-2.9.7-3.8 1.9C11.6 4.7 10.2 4 8.7 4 6.2 4 4.2 6 4.2 8.6c0 4.6 8.3 10.2 8.3 10.2s8.3-5.6 8.3-10.2Z"
+                />
+            </svg>
+
+        </button>
+
+
+        {{badge}}
+
+    </div>
+
+
+    <div class="product-card__content">
+
+        <span class="product-card__category">
+            {{category}}
+        </span>
+
+
+        <a
+                href="{{url}}"
+                class="product-card__title"
+        >
+            {{name}}
+        </a>
+
+
+        <p class="product-card__description">
+            {{description}}
+        </p>
+
+
+        <div class="product-card__info">
+
+            <span class="product-card__stock">
+                {{stock-status}}
+            </span>
+
+            <span class="product-card__stock-count">
+                {{stock}}
+            </span>
+
+        </div>
+
+
+        <div class="product-card__footer">
+
+            <span class="product-card__price">
+                {{price}}
+            </span>
+
+
+            <button
+                    type="button"
+                    class="product-card__cart"
+                    data-add-to-cart
+                    data-product-id="{{id}}"
+            >
+                В корзину
+            </button>
+
+        </div>
+
+    </div>
+
+</article>

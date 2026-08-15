@@ -1,0 +1,760 @@
+@use "../variables" as *;
+@use "../mixins" as *;
+
+/* ==========================================================
+ОБЛАКО_13
+Forms
+========================================================== */
+
+/* ==========================================
+Form Group
+========================================== */
+
+.form-group {
+
+  
+  display: flex;
+
+  flex-direction: column;
+
+  gap: $space-sm;
+  
+
+}
+
+.form-group + .form-group {
+
+  
+  margin-top: $space-lg;
+  
+
+}
+
+/* ==========================================
+Label
+========================================== */
+
+.form-label {
+
+  
+  display: inline-flex;
+
+  align-items: center;
+
+  gap: $space-xs;
+
+  color: $text-primary;
+
+  font-size: $font-sm;
+
+  font-weight: $fw-medium;
+
+  line-height: 1.4;
+  
+
+}
+
+.form-label__required {
+
+  
+  color: $danger;
+  
+
+}
+
+/* ==========================================
+Base Input
+========================================== */
+
+.form-input {
+
+  
+  width: 100%;
+
+  min-height: 46px;
+
+  padding:
+          0
+          $space-md;
+
+  color: $text-primary;
+
+  background: $surface;
+
+  border: 1px solid $border;
+
+  border-radius: $radius-md;
+
+  outline: none;
+
+  font-family: inherit;
+
+  font-size: $font-sm;
+
+  line-height: 1.4;
+
+  transition:
+          background $transition,
+          border-color $transition,
+          box-shadow $transition;
+
+  &::placeholder {
+
+    color: $text-muted;
+
+  }
+
+  &:hover {
+
+    border-color: $border-hover;
+
+  }
+
+  &:focus {
+
+    background: $surface-hover;
+
+    border-color: $primary;
+
+    box-shadow:
+            0 0 0 3px rgba($primary, .12);
+
+  }
+
+  &:disabled {
+
+    color: $text-disabled;
+
+    background: $background-tertiary;
+
+    cursor: not-allowed;
+
+    opacity: .7;
+
+  }
+  
+
+}
+
+/* ==========================================
+Textarea
+========================================== */
+
+.form-textarea {
+
+  
+  width: 100%;
+
+  min-height: 120px;
+
+  padding: $space-md;
+
+  resize: vertical;
+
+  color: $text-primary;
+
+  background: $surface;
+
+  border: 1px solid $border;
+
+  border-radius: $radius-md;
+
+  outline: none;
+
+  font-family: inherit;
+
+  font-size: $font-sm;
+
+  line-height: 1.5;
+
+  transition:
+          background $transition,
+          border-color $transition,
+          box-shadow $transition;
+
+  &::placeholder {
+
+    color: $text-muted;
+
+  }
+
+  &:focus {
+
+    background: $surface-hover;
+
+    border-color: $primary;
+
+    box-shadow:
+            0 0 0 3px rgba($primary, .12);
+
+  }
+  
+
+}
+
+/* ==========================================
+Select
+========================================== */
+
+.form-select {
+
+  
+  position: relative;
+
+  width: 100%;
+
+  min-height: 46px;
+
+  padding:
+          0
+          40px
+          0
+          $space-md;
+
+  color: $text-primary;
+
+  background-color: $surface;
+
+  border: 1px solid $border;
+
+  border-radius: $radius-md;
+
+  outline: none;
+
+  font-family: inherit;
+
+  font-size: $font-sm;
+
+  cursor: pointer;
+
+  appearance: none;
+
+  transition:
+          background $transition,
+          border-color $transition,
+          box-shadow $transition;
+
+  &:hover {
+
+    border-color: $border-hover;
+
+  }
+
+  &:focus {
+
+    border-color: $primary;
+
+    box-shadow:
+            0 0 0 3px rgba($primary, .12);
+
+  }
+  
+
+}
+
+/* ==========================================
+Select Wrapper
+========================================== */
+
+.form-select-wrapper {
+
+  
+  position: relative;
+  
+
+}
+
+.form-select-wrapper::after {
+
+  
+  content: "";
+
+  position: absolute;
+
+  top: 50%;
+
+  right: $space-md;
+
+  width: 8px;
+
+  height: 8px;
+
+  border-right: 1.5px solid $text-secondary;
+
+  border-bottom: 1.5px solid $text-secondary;
+
+  pointer-events: none;
+
+  transform:
+          translateY(-65%)
+          rotate(45deg);
+  
+
+}
+
+/* ==========================================
+Checkbox
+========================================== */
+
+.form-checkbox {
+
+  
+  position: absolute;
+
+  width: 1px;
+
+  height: 1px;
+
+  opacity: 0;
+  
+
+}
+
+.form-checkbox-label {
+
+  
+  display: inline-flex;
+
+  align-items: center;
+
+  gap: $space-sm;
+
+  color: $text-secondary;
+
+  font-size: $font-sm;
+
+  line-height: 1.4;
+
+  cursor: pointer;
+
+  user-select: none;
+
+  transition: color $transition;
+  
+
+}
+
+.form-checkbox-label::before {
+
+  
+  content: "";
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  flex-shrink: 0;
+
+  width: 18px;
+
+  height: 18px;
+
+  background: $surface;
+
+  border: 1px solid $border-hover;
+
+  border-radius: $radius-xs;
+
+  transition:
+          background $transition,
+          border-color $transition,
+          box-shadow $transition;
+  
+
+}
+
+.form-checkbox:checked + .form-checkbox-label {
+
+  
+  color: $text-primary;
+  
+
+}
+
+.form-checkbox:checked + .form-checkbox-label::before {
+
+  
+  content: "✓";
+
+  color: $white;
+
+  background: $primary;
+
+  border-color: $primary;
+
+  font-size: 12px;
+
+  font-weight: $fw-bold;
+  
+
+}
+
+.form-checkbox:focus-visible + .form-checkbox-label::before {
+
+  
+  box-shadow:
+          0 0 0 3px rgba($primary, .15);
+  
+
+}
+
+/* ==========================================
+Radio
+========================================== */
+
+.form-radio {
+
+  
+  position: absolute;
+
+  width: 1px;
+
+  height: 1px;
+
+  opacity: 0;
+  
+
+}
+
+.form-radio-label {
+
+  
+  display: inline-flex;
+
+  align-items: center;
+
+  gap: $space-sm;
+
+  color: $text-secondary;
+
+  font-size: $font-sm;
+
+  cursor: pointer;
+
+  user-select: none;
+  
+
+}
+
+.form-radio-label::before {
+
+  
+  content: "";
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  flex-shrink: 0;
+
+  width: 18px;
+
+  height: 18px;
+
+  background: $surface;
+
+  border: 1px solid $border-hover;
+
+  border-radius: 50%;
+
+  transition:
+          background $transition,
+          border-color $transition,
+          box-shadow $transition;
+  
+
+}
+
+.form-radio:checked + .form-radio-label::before {
+
+  
+  background:
+          radial-gradient(
+                  circle,
+                  $primary 0 4px,
+                  transparent 5px
+          );
+
+  border-color: $primary;
+  
+
+}
+
+.form-radio:focus-visible + .form-radio-label::before {
+
+  
+  box-shadow:
+          0 0 0 3px rgba($primary, .15);
+  
+
+}
+
+/* ==========================================
+Switch
+========================================== */
+
+.form-switch {
+
+  
+  position: absolute;
+
+  width: 1px;
+
+  height: 1px;
+
+  opacity: 0;
+  
+
+}
+
+.form-switch-label {
+
+  
+  display: inline-flex;
+
+  align-items: center;
+
+  gap: $space-sm;
+
+  color: $text-secondary;
+
+  font-size: $font-sm;
+
+  cursor: pointer;
+
+  user-select: none;
+  
+
+}
+
+.form-switch-label::before {
+
+  
+  content: "";
+
+  position: relative;
+
+  width: 42px;
+
+  height: 24px;
+
+  background: $surface-hover;
+
+  border: 1px solid $border;
+
+  border-radius: $radius-round;
+
+  transition:
+          background $transition,
+          border-color $transition;
+  
+
+}
+
+.form-switch-label::after {
+
+  
+  content: "";
+
+  position: absolute;
+
+  width: 18px;
+
+  height: 18px;
+
+  margin-left: 3px;
+
+  background: $text-secondary;
+
+  border-radius: 50%;
+
+  transition:
+          background $transition,
+          transform $transition;
+  
+
+}
+
+.form-switch:checked + .form-switch-label::before {
+
+  
+  background: rgba($primary, .25);
+
+  border-color: $primary;
+  
+
+}
+
+.form-switch:checked + .form-switch-label::after {
+
+  
+  background: $primary;
+
+  transform: translateX(18px);
+  
+
+}
+
+/* ==========================================
+Error
+========================================== */
+
+.form-group--error .form-input,
+.form-group--error .form-select,
+.form-group--error .form-textarea {
+
+  
+  border-color: $danger;
+  
+
+}
+
+.form-group--error .form-input:focus,
+.form-group--error .form-select:focus,
+.form-group--error .form-textarea:focus {
+
+  
+  box-shadow:
+          0 0 0 3px rgba($danger, .12);
+  
+
+}
+
+.form-error {
+
+  
+  color: $danger;
+
+  font-size: $font-xs;
+
+  line-height: 1.4;
+  
+
+}
+
+/* ==========================================
+Hint
+========================================== */
+
+.form-hint {
+
+  
+  color: $text-muted;
+
+  font-size: $font-xs;
+
+  line-height: 1.4;
+  
+
+}
+
+/* ==========================================
+Search-like Input
+========================================== */
+
+.form-input--large {
+
+  
+  min-height: 52px;
+
+  padding:
+          0
+          $space-lg;
+
+  font-size: $font-md;
+
+  border-radius: $radius-lg;
+  
+
+}
+
+/* ==========================================
+Input With Icon
+========================================== */
+
+.form-field {
+
+  
+  position: relative;
+  
+
+}
+
+.form-field__icon {
+
+  
+  position: absolute;
+
+  top: 50%;
+
+  left: $space-md;
+
+  display: flex;
+
+  width: 18px;
+
+  height: 18px;
+
+  color: $text-muted;
+
+  pointer-events: none;
+
+  transform: translateY(-50%);
+  
+
+}
+
+.form-field__icon svg {
+
+  
+  width: 100%;
+
+  height: 100%;
+
+  fill: none;
+
+  stroke: currentColor;
+
+  stroke-width: 1.8;
+
+  stroke-linecap: round;
+
+  stroke-linejoin: round;
+  
+
+}
+
+.form-field .form-input {
+
+  
+  padding-left: 44px;
+  
+
+}
+
+/* ==========================================
+Mobile
+========================================== */
+
+@media (max-width: $mobile) {
+
+  
+  .form-input,
+  .form-select {
+
+  min-height: 44px;
+
+}
+
+  .form-input--large {
+
+    min-height: 48px;
+
+  }
+  
+
+}

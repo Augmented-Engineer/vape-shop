@@ -1,0 +1,103 @@
+@use "../variables" as *;
+
+/* ==========================================================
+   ОБЛАКО_13
+   Typography
+   ========================================================== */
+
+html {
+
+  font-size: 16px;
+
+}
+
+body {
+
+  font-family: $font-family;
+
+  font-size: $font-md;
+
+  font-weight: $fw-regular;
+
+  line-height: 1.5;
+
+  color: $text-primary;
+
+}
+
+/* ==========================================
+   Headings
+========================================== */
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+
+  font-weight: $fw-bold;
+
+  line-height: 1.2;
+
+  color: $text-primary;
+
+}
+
+h1 {
+
+  font-size: $font-5xl;
+
+}
+
+h2 {
+
+  font-size: $font-4xl;
+
+}
+
+h3 {
+
+  font-size: $font-3xl;
+
+}
+
+h4 {
+
+  font-size: $font-2xl;
+
+}
+
+h5 {
+
+  font-size: $font-xl;
+
+}
+
+h6 {
+
+  font-size: $font-lg;
+
+}
+
+/* ==========================================
+   Text
+========================================== */
+
+p {
+
+  color: $text-secondary;
+
+}
+
+strong {
+
+  font-weight: $fw-semibold;
+
+}
+
+small {
+
+  font-size: $font-sm;
+
+}

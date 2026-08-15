@@ -1,0 +1,573 @@
+@use "../variables" as *;
+@use "../mixins" as *;
+
+/* ==========================================================
+ОБЛАКО_13
+Search
+========================================================== */
+
+/* ==========================================
+Search Container
+========================================== */
+
+.search {
+
+  
+  position: relative;
+
+  display: flex;
+
+  align-items: center;
+
+  width: 100%;
+
+  min-width: 0;
+  
+
+}
+
+/* ==========================================
+Search Input
+========================================== */
+
+.search__input {
+
+  
+  width: 100%;
+
+  height: 44px;
+
+  padding:
+          0
+          44px
+          0
+          $space-lg;
+
+  color: $text-primary;
+
+  background: $surface;
+
+  border: 1px solid $border;
+
+  border-radius: $radius-md;
+
+  outline: none;
+
+  font-family: inherit;
+
+  font-size: $font-sm;
+
+  transition:
+          background $transition,
+          border-color $transition,
+          box-shadow $transition;
+
+  &::placeholder {
+
+    color: $text-muted;
+
+  }
+
+  &:hover {
+
+    border-color: $border-hover;
+
+  }
+
+  &:focus {
+
+    background: $surface-hover;
+
+    border-color: rgba($primary, .55);
+
+    box-shadow:
+            0 0 0 3px rgba($primary, .10);
+
+  }
+  
+
+}
+
+/* ==========================================
+Search Button
+========================================== */
+
+.search__button {
+
+  
+  position: absolute;
+
+  top: 50%;
+
+  right: 6px;
+
+  z-index: 2;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  width: 32px;
+
+  height: 32px;
+
+  padding: 0;
+
+  color: $text-muted;
+
+  background: transparent;
+
+  border: 0;
+
+  border-radius: $radius-sm;
+
+  cursor: pointer;
+
+  transform: translateY(-50%);
+
+  transition:
+          color $transition,
+          background $transition;
+
+  &:hover {
+
+    color: $text-primary;
+
+    background: $surface-hover;
+
+  }
+
+  &:focus-visible {
+
+    outline: 2px solid $primary;
+
+    outline-offset: 2px;
+
+  }
+  
+
+}
+
+/* ==========================================
+Search Icon
+========================================== */
+
+.search__icon {
+
+  
+  width: 18px;
+
+  height: 18px;
+
+  fill: none;
+
+  stroke: currentColor;
+
+  stroke-width: 1.8;
+
+  stroke-linecap: round;
+
+  stroke-linejoin: round;
+  
+
+}
+
+/* ==========================================
+Large Search
+========================================== */
+
+.search--large {
+
+  
+  .search__input {
+
+  height: 56px;
+
+  padding:
+          0
+          56px
+          0
+          $space-xl;
+
+  font-size: $font-md;
+
+  border-radius: $radius-lg;
+
+}
+
+  .search__button {
+
+    right: 10px;
+
+    width: 40px;
+
+    height: 40px;
+
+  }
+
+  .search__icon {
+
+    width: 20px;
+
+    height: 20px;
+
+  }
+  
+
+}
+
+/* ==========================================
+Glass Search
+========================================== */
+
+.search--glass {
+
+  
+  .search__input {
+
+  background: $glass-background;
+
+  border-color: $glass-border;
+
+  backdrop-filter: blur($blur);
+
+  -webkit-backdrop-filter: blur($blur);
+
+}
+  
+
+}
+
+/* ==========================================
+Search With Clear Button
+========================================== */
+
+.search--clear {
+
+  
+  .search__input {
+
+  padding-right: 80px;
+
+}
+  
+
+}
+
+.search__clear {
+
+  
+  position: absolute;
+
+  top: 50%;
+
+  right: 42px;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  width: 28px;
+
+  height: 28px;
+
+  padding: 0;
+
+  color: $text-muted;
+
+  background: transparent;
+
+  border: 0;
+
+  border-radius: 50%;
+
+  cursor: pointer;
+
+  opacity: 0;
+
+  pointer-events: none;
+
+  transform: translateY(-50%);
+
+  transition:
+          color $transition,
+          background $transition,
+          opacity $transition;
+  
+
+}
+
+.search--clear.has-value .search__clear {
+
+  
+  opacity: 1;
+
+  pointer-events: auto;
+  
+
+}
+
+.search__clear:hover {
+
+  
+  color: $text-primary;
+
+  background: $surface-hover;
+  
+
+}
+
+/* ==========================================
+Search Suggestions
+========================================== */
+
+.search__suggestions {
+
+  
+  position: absolute;
+
+  top: calc(100% + 8px);
+
+  right: 0;
+
+  left: 0;
+
+  z-index: $z-dropdown;
+
+  display: none;
+
+  padding: $space-sm;
+
+  background: $background-secondary;
+
+  border: 1px solid $border;
+
+  border-radius: $radius-lg;
+
+  box-shadow: $shadow-lg;
+
+  overflow: hidden;
+  
+
+}
+
+.search.is-open .search__suggestions {
+
+  
+  display: block;
+  
+
+}
+
+/* ==========================================
+Suggestion
+========================================== */
+
+.search__suggestion {
+
+  
+  display: flex;
+
+  align-items: center;
+
+  gap: $space-md;
+
+  width: 100%;
+
+  min-height: 48px;
+
+  padding:
+          $space-sm
+          $space-md;
+
+  color: $text-secondary;
+
+  background: transparent;
+
+  border: 0;
+
+  border-radius: $radius-md;
+
+  text-align: left;
+
+  cursor: pointer;
+
+  transition:
+          color $transition,
+          background $transition;
+  
+
+}
+
+.search__suggestion:hover,
+.search__suggestion.is-active {
+
+  
+  color: $text-primary;
+
+  background: $surface-hover;
+  
+
+}
+
+/* ==========================================
+Suggestion Icon
+========================================== */
+
+.search__suggestion-icon {
+
+  
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  flex-shrink: 0;
+
+  width: 20px;
+
+  height: 20px;
+
+  color: $text-muted;
+  
+
+}
+
+.search__suggestion-icon svg {
+
+  
+  width: 100%;
+
+  height: 100%;
+
+  fill: none;
+
+  stroke: currentColor;
+
+  stroke-width: 1.8;
+
+  stroke-linecap: round;
+
+  stroke-linejoin: round;
+  
+
+}
+
+/* ==========================================
+Suggestion Content
+========================================== */
+
+.search__suggestion-content {
+
+  
+  display: flex;
+
+  flex-direction: column;
+
+  min-width: 0;
+  
+
+}
+
+.search__suggestion-title {
+
+  
+  overflow: hidden;
+
+  color: $text-primary;
+
+  font-size: $font-sm;
+
+  font-weight: $fw-medium;
+
+  text-overflow: ellipsis;
+
+  white-space: nowrap;
+  
+
+}
+
+.search__suggestion-meta {
+
+  
+  margin-top: 2px;
+
+  color: $text-muted;
+
+  font-size: $font-xs;
+  
+
+}
+
+/* ==========================================
+Search Empty
+========================================== */
+
+.search__empty {
+
+  
+  padding: $space-xl;
+
+  color: $text-muted;
+
+  font-size: $font-sm;
+
+  text-align: center;
+  
+
+}
+
+/* ==========================================
+Header Search
+========================================== */
+
+.header__search {
+
+  
+  flex: 1;
+
+  max-width: 420px;
+  
+
+}
+
+/* ==========================================
+Mobile
+========================================== */
+
+@media (max-width: $tablet) {
+
+  
+  .header__search {
+
+  max-width: 320px;
+
+}
+  
+
+}
+
+@media (max-width: $mobile) {
+
+  
+  .header__search {
+
+  display: none;
+
+}
+
+  .search--mobile {
+
+    display: flex;
+
+    max-width: none;
+
+  }
+  
+
+}

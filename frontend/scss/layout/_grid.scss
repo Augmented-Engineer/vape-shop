@@ -1,0 +1,399 @@
+@use "../variables" as *;
+
+/* ==========================================================
+ОБЛАКО_13
+Grid System
+========================================================== */
+
+/* ==========================================
+Page Container
+========================================== */
+
+.container {
+
+  
+  width: 100%;
+
+  max-width: $container-width;
+
+  margin: 0 auto;
+
+  padding-left: $container-padding;
+  padding-right: $container-padding;
+  
+
+}
+
+/* ==========================================
+Section
+========================================== */
+
+.section {
+
+  
+  width: 100%;
+
+  padding: $space-4xl 0;
+  
+
+}
+
+.section__header {
+
+  
+  display: flex;
+
+  align-items: flex-end;
+
+  justify-content: space-between;
+
+  gap: $space-lg;
+
+  margin-bottom: $space-2xl;
+  
+
+}
+
+.section__title {
+
+  
+  margin: 0;
+  
+
+}
+
+.section__subtitle {
+
+  
+  max-width: 600px;
+
+  margin-top: $space-sm;
+
+  color: $text-muted;
+
+  font-size: $font-md;
+
+  line-height: 1.6;
+  
+
+}
+
+/* ==========================================
+Grid
+========================================== */
+
+.grid {
+
+  
+  display: grid;
+
+  gap: $space-lg;
+  
+
+}
+
+/* ==========================================
+Columns
+========================================== */
+
+.grid--2 {
+
+  
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  
+
+}
+
+.grid--3 {
+
+  
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  
+
+}
+
+.grid--4 {
+
+  
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  
+
+}
+
+.grid--5 {
+
+  
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  
+
+}
+
+/* ==========================================
+Product Grid
+========================================== */
+
+.product-grid {
+
+  
+  display: grid;
+
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+
+  gap: $space-lg;
+  
+
+}
+
+/* ==========================================
+Category Grid
+========================================== */
+
+.category-grid {
+
+  
+  display: grid;
+
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+
+  gap: $space-lg;
+  
+
+}
+
+/* ==========================================
+Auto Grid
+========================================== */
+
+.grid-auto {
+
+  
+  display: grid;
+
+  grid-template-columns:
+    repeat(
+        auto-fit,
+        minmax(240px, 1fr)
+    );
+
+  gap: $space-lg;
+  
+
+}
+
+/* ==========================================
+Two Column Layout
+========================================== */
+
+.layout-two-column {
+
+  
+  display: grid;
+
+  grid-template-columns:
+    minmax(0, 1fr)
+    minmax(280px, 380px);
+
+  gap: $space-3xl;
+  
+
+}
+
+/* ==========================================
+Sidebar Layout
+========================================== */
+
+.layout-sidebar {
+
+  
+  display: grid;
+
+  grid-template-columns:
+    280px
+    minmax(0, 1fr);
+
+  gap: $space-2xl;
+  
+
+}
+
+/* ==========================================
+Full Width
+========================================== */
+
+.full-width {
+
+  
+  width: 100%;
+  
+
+}
+
+/* ==========================================
+Laptop
+========================================== */
+
+@media (max-width: $laptop) {
+
+  
+  .product-grid {
+
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+
+}
+
+  .category-grid {
+
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+
+  }
+
+  .grid--5 {
+
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+
+  }
+
+  .layout-two-column {
+
+    gap: $space-2xl;
+
+  }
+  
+
+}
+
+/* ==========================================
+Tablet
+========================================== */
+
+@media (max-width: $tablet) {
+
+  
+  .section {
+
+  padding: $space-3xl 0;
+
+}
+
+  .section__header {
+
+    margin-bottom: $space-xl;
+
+  }
+
+  .product-grid {
+
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+  }
+
+  .category-grid {
+
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+  }
+
+  .grid--4,
+  .grid--5 {
+
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+  }
+
+  .layout-sidebar {
+
+    grid-template-columns: 1fr;
+
+  }
+  
+
+}
+
+/* ==========================================
+Mobile
+========================================== */
+
+@media (max-width: $mobile) {
+
+  
+  .container {
+
+  padding-left: 16px;
+
+  padding-right: 16px;
+
+}
+
+  .section {
+
+    padding: $space-2xl 0;
+
+  }
+
+  .section__header {
+
+    flex-direction: column;
+
+    align-items: flex-start;
+
+    gap: $space-sm;
+
+  }
+
+  .product-grid {
+
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: $space-sm;
+
+  }
+
+  .category-grid {
+
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: $space-sm;
+
+  }
+
+  .grid--2,
+  .grid--3,
+  .grid--4,
+  .grid--5 {
+
+    grid-template-columns: 1fr;
+
+  }
+
+  .layout-two-column {
+
+    grid-template-columns: 1fr;
+
+    gap: $space-xl;
+
+  }
+  
+
+}
+
+/* ==========================================
+Small Mobile
+========================================== */
+
+@media (max-width: $mobile-small) {
+
+  
+  .product-grid {
+
+  grid-template-columns: 1fr;
+
+}
+
+  .category-grid {
+
+    grid-template-columns: 1fr;
+
+  }
+  
+
+}

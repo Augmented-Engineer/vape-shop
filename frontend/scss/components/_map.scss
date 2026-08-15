@@ -1,0 +1,1454 @@
+@use "../variables" as *;
+@use "../mixins" as *;
+
+/* ==========================================================
+ОБЛАКО_13
+Stores Map
+========================================================== */
+
+/* ==========================================
+Map Layout
+========================================== */
+
+.stores-map {
+
+  
+  display: grid;
+
+  grid-template-columns:
+    minmax(0, 1fr)
+    380px;
+
+  width: 100%;
+
+  min-height: 620px;
+
+  background: $surface;
+
+  border: 1px solid $border;
+
+  border-radius: $radius-xl;
+
+  overflow: hidden;
+  
+
+}
+
+/* ==========================================
+Map Container
+========================================== */
+
+.stores-map__map {
+
+  
+  position: relative;
+
+  min-width: 0;
+
+  min-height: 620px;
+
+  background: $background-tertiary;
+
+  overflow: hidden;
+  
+
+}
+
+/*
+Здесь будет размещаться реальная карта:
+
+
+Яндекс Карты
+Leaflet
+2GIS
+Google Maps
+
+Стили не завязаны на конкретный API.
+
+
+*/
+
+.stores-map__canvas {
+
+  
+  position: absolute;
+
+  inset: 0;
+
+  width: 100%;
+
+  height: 100%;
+  
+
+}
+
+/* ==========================================
+Map Placeholder
+========================================== */
+
+.stores-map__placeholder {
+
+  
+  position: absolute;
+
+  inset: 0;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  padding: $space-xl;
+
+  background:
+          radial-gradient(
+                  circle at 30% 30%,
+                  rgba($primary, .08),
+                  transparent 35%
+          ),
+          $background-tertiary;
+  
+
+}
+
+.stores-map__placeholder-content {
+
+  
+  display: flex;
+
+  flex-direction: column;
+
+  align-items: center;
+
+  max-width: 360px;
+
+  color: $text-muted;
+
+  text-align: center;
+  
+
+}
+
+.stores-map__placeholder-icon {
+
+  
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  width: 64px;
+
+  height: 64px;
+
+  margin-bottom: $space-lg;
+
+  color: $primary;
+
+  background: rgba($primary, .1);
+
+  border: 1px solid rgba($primary, .2);
+
+  border-radius: 50%;
+  
+
+}
+
+.stores-map__placeholder-icon svg {
+
+  
+  width: 28px;
+
+  height: 28px;
+
+  fill: none;
+
+  stroke: currentColor;
+
+  stroke-width: 1.7;
+
+  stroke-linecap: round;
+
+  stroke-linejoin: round;
+  
+
+}
+
+.stores-map__placeholder-title {
+
+  
+  margin: 0 0 $space-sm;
+
+  color: $text-primary;
+
+  font-size: $font-lg;
+
+  font-weight: $fw-semibold;
+  
+
+}
+
+.stores-map__placeholder-text {
+
+  
+  margin: 0;
+
+  color: $text-muted;
+
+  font-size: $font-sm;
+
+  line-height: 1.6;
+  
+
+}
+
+/* ==========================================
+Map Overlay
+========================================== */
+
+.stores-map__overlay {
+
+  
+  position: absolute;
+
+  z-index: 10;
+
+  pointer-events: none;
+  
+
+}
+
+.stores-map__overlay > * {
+
+  
+  pointer-events: auto;
+  
+
+}
+
+/* ==========================================
+Map Controls
+========================================== */
+
+.stores-map__controls {
+
+  
+  position: absolute;
+
+  top: $space-lg;
+
+  left: $space-lg;
+
+  z-index: 20;
+
+  display: flex;
+
+  flex-direction: column;
+
+  gap: $space-sm;
+  
+
+}
+
+.map-control {
+
+  
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  width: 44px;
+
+  height: 44px;
+
+  padding: 0;
+
+  color: $text-primary;
+
+  background: rgba(15, 17, 23, .78);
+
+  border: 1px solid $border;
+
+  border-radius: $radius-md;
+
+  box-shadow: $shadow-md;
+
+  backdrop-filter: blur($blur);
+
+  -webkit-backdrop-filter: blur($blur);
+
+  cursor: pointer;
+
+  transition:
+          color $transition,
+          background $transition,
+          border-color $transition,
+          transform $transition;
+  
+
+}
+
+.map-control:hover {
+
+  
+  color: $primary-light;
+
+  background: rgba(25, 27, 38, .9);
+
+  border-color: $border-hover;
+  
+
+}
+
+.map-control:active {
+
+  
+  transform: scale(.96);
+  
+
+}
+
+.map-control svg {
+
+  
+  width: 18px;
+
+  height: 18px;
+
+  fill: none;
+
+  stroke: currentColor;
+
+  stroke-width: 1.8;
+
+  stroke-linecap: round;
+
+  stroke-linejoin: round;
+  
+
+}
+
+/* ==========================================
+Map Search
+========================================== */
+
+.stores-map__search {
+
+  
+  position: absolute;
+
+  top: $space-lg;
+
+  right: $space-lg;
+
+  left: 76px;
+
+  z-index: 20;
+
+  max-width: 420px;
+  
+
+}
+
+/* ==========================================
+Store Marker
+========================================== */
+
+.store-marker {
+
+  
+  position: absolute;
+
+  z-index: 30;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  width: 42px;
+
+  height: 42px;
+
+  padding: 0;
+
+  color: $white;
+
+  background: $primary;
+
+  border: 3px solid rgba(255, 255, 255, .9);
+
+  border-radius: 50% 50% 50% 0;
+
+  box-shadow:
+          0 8px 20px rgba(0, 0, 0, .3),
+          0 4px 16px rgba($primary, .3);
+
+  cursor: pointer;
+
+  transform: rotate(-45deg);
+
+  transition:
+          background $transition,
+          box-shadow $transition,
+          transform $transition;
+  
+
+}
+
+.store-marker svg {
+
+  
+  width: 18px;
+
+  height: 18px;
+
+  fill: none;
+
+  stroke: currentColor;
+
+  stroke-width: 2;
+
+  stroke-linecap: round;
+
+  stroke-linejoin: round;
+
+  transform: rotate(45deg);
+  
+
+}
+
+.store-marker:hover {
+
+  
+  background: $primary-hover;
+
+  box-shadow:
+          0 10px 26px rgba(0, 0, 0, .35),
+          0 6px 22px rgba($primary, .4);
+
+  transform:
+          rotate(-45deg)
+          scale(1.08);
+  
+
+}
+
+.store-marker.is-active {
+
+  
+  background: $primary-dark;
+
+  box-shadow:
+          0 0 0 6px rgba($primary, .15),
+          0 12px 30px rgba($primary, .4);
+
+  transform:
+          rotate(-45deg)
+          scale(1.12);
+  
+
+}
+
+/* ==========================================
+Marker Count
+========================================== */
+
+.store-marker__count {
+
+  
+  position: absolute;
+
+  top: -7px;
+
+  right: -7px;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  min-width: 20px;
+
+  height: 20px;
+
+  padding: 0 5px;
+
+  color: $white;
+
+  background: $danger;
+
+  border: 2px solid $background-tertiary;
+
+  border-radius: $radius-round;
+
+  font-size: 10px;
+
+  font-weight: $fw-bold;
+
+  transform: rotate(45deg);
+  
+
+}
+
+/* ==========================================
+Store Info Panel
+========================================== */
+
+.stores-map__panel {
+
+  
+  position: relative;
+
+  display: flex;
+
+  flex-direction: column;
+
+  min-width: 0;
+
+  background: $background-secondary;
+
+  border-left: 1px solid $border;
+  
+
+}
+
+/* ==========================================
+Panel Header
+========================================== */
+
+.store-panel__header {
+
+  
+  display: flex;
+
+  align-items: flex-start;
+
+  justify-content: space-between;
+
+  gap: $space-md;
+
+  padding: $space-xl;
+
+  border-bottom: 1px solid $border;
+  
+
+}
+
+.store-panel__title {
+
+  
+  margin: 0;
+
+  color: $text-primary;
+
+  font-size: $font-xl;
+
+  font-weight: $fw-semibold;
+
+  line-height: 1.25;
+  
+
+}
+
+.store-panel__close {
+
+  
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  flex-shrink: 0;
+
+  width: 36px;
+
+  height: 36px;
+
+  padding: 0;
+
+  color: $text-muted;
+
+  background: transparent;
+
+  border: 1px solid transparent;
+
+  border-radius: $radius-sm;
+
+  cursor: pointer;
+
+  transition:
+          color $transition,
+          background $transition,
+          border-color $transition;
+  
+
+}
+
+.store-panel__close:hover {
+
+  
+  color: $text-primary;
+
+  background: $surface-hover;
+
+  border-color: $border;
+  
+
+}
+
+.store-panel__close svg {
+
+  
+  width: 18px;
+
+  height: 18px;
+
+  fill: none;
+
+  stroke: currentColor;
+
+  stroke-width: 1.8;
+
+  stroke-linecap: round;
+  
+
+}
+
+/* ==========================================
+Panel Content
+========================================== */
+
+.store-panel__content {
+
+  
+  flex: 1;
+
+  padding: $space-xl;
+
+  overflow-y: auto;
+  
+
+}
+
+/* ==========================================
+Store Status
+========================================== */
+
+.store-status {
+
+  
+  display: inline-flex;
+
+  align-items: center;
+
+  gap: $space-xs;
+
+  min-height: 28px;
+
+  padding: 0 $space-sm;
+
+  color: $success;
+
+  background: rgba($success, .08);
+
+  border: 1px solid rgba($success, .2);
+
+  border-radius: $radius-round;
+
+  font-size: $font-xs;
+
+  font-weight: $fw-medium;
+  
+
+}
+
+.store-status::before {
+
+  
+  content: "";
+
+  width: 6px;
+
+  height: 6px;
+
+  background: currentColor;
+
+  border-radius: 50%;
+  
+
+}
+
+/* ==========================================
+Store Address
+========================================== */
+
+.store-info {
+
+  
+  display: flex;
+
+  flex-direction: column;
+
+  gap: $space-lg;
+  
+
+}
+
+.store-info__item {
+
+  
+  display: flex;
+
+  align-items: flex-start;
+
+  gap: $space-md;
+  
+
+}
+
+.store-info__icon {
+
+  
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  flex-shrink: 0;
+
+  width: 36px;
+
+  height: 36px;
+
+  color: $primary;
+
+  background: rgba($primary, .08);
+
+  border-radius: $radius-sm;
+  
+
+}
+
+.store-info__icon svg {
+
+  
+  width: 18px;
+
+  height: 18px;
+
+  fill: none;
+
+  stroke: currentColor;
+
+  stroke-width: 1.7;
+
+  stroke-linecap: round;
+
+  stroke-linejoin: round;
+  
+
+}
+
+.store-info__content {
+
+  
+  min-width: 0;
+  
+
+}
+
+.store-info__label {
+
+  
+  display: block;
+
+  margin-bottom: 3px;
+
+  color: $text-muted;
+
+  font-size: $font-xs;
+  
+
+}
+
+.store-info__value {
+
+  
+  display: block;
+
+  color: $text-primary;
+
+  font-size: $font-sm;
+
+  line-height: 1.5;
+  
+
+}
+
+/* ==========================================
+Opening Hours
+========================================== */
+
+.store-hours {
+
+  
+  display: flex;
+
+  flex-direction: column;
+
+  gap: $space-sm;
+  
+
+}
+
+.store-hours__row {
+
+  
+  display: flex;
+
+  align-items: center;
+
+  justify-content: space-between;
+
+  gap: $space-md;
+
+  color: $text-secondary;
+
+  font-size: $font-sm;
+  
+
+}
+
+.store-hours__day {
+
+  
+  color: $text-muted;
+  
+
+}
+
+.store-hours__time {
+
+  
+  color: $text-primary;
+
+  font-weight: $fw-medium;
+  
+
+}
+
+.store-hours__row.is-today {
+
+  
+  color: $text-primary;
+  
+
+}
+
+.store-hours__row.is-today .store-hours__day {
+
+  
+  color: $primary-light;
+  
+
+}
+
+/* ==========================================
+Products In Stock
+========================================== */
+
+.store-products {
+
+  
+  margin-top: $space-2xl;
+
+  padding-top: $space-xl;
+
+  border-top: 1px solid $border;
+  
+
+}
+
+.store-products__header {
+
+  
+  display: flex;
+
+  align-items: center;
+
+  justify-content: space-between;
+
+  gap: $space-md;
+
+  margin-bottom: $space-lg;
+  
+
+}
+
+.store-products__title {
+
+  
+  margin: 0;
+
+  color: $text-primary;
+
+  font-size: $font-md;
+
+  font-weight: $fw-semibold;
+  
+
+}
+
+.store-products__count {
+
+  
+  color: $text-muted;
+
+  font-size: $font-xs;
+  
+
+}
+
+/* ==========================================
+Product List
+========================================== */
+
+.store-products__list {
+
+  
+  display: flex;
+
+  flex-direction: column;
+
+  gap: $space-sm;
+  
+
+}
+
+/* ==========================================
+Store Product
+========================================== */
+
+.store-product {
+
+  
+  display: flex;
+
+  align-items: center;
+
+  gap: $space-md;
+
+  padding: $space-sm;
+
+  background: $surface;
+
+  border: 1px solid $border;
+
+  border-radius: $radius-md;
+
+  transition:
+          background $transition,
+          border-color $transition;
+  
+
+}
+
+.store-product:hover {
+
+  
+  background: $surface-hover;
+
+  border-color: $border-hover;
+  
+
+}
+
+.store-product__image {
+
+  
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  flex-shrink: 0;
+
+  width: 52px;
+
+  height: 52px;
+
+  padding: 5px;
+
+  background: $background-tertiary;
+
+  border-radius: $radius-sm;
+
+  overflow: hidden;
+  
+
+}
+
+.store-product__image img {
+
+  
+  width: 100%;
+
+  height: 100%;
+
+  object-fit: contain;
+  
+
+}
+
+.store-product__content {
+
+  
+  flex: 1;
+
+  min-width: 0;
+  
+
+}
+
+.store-product__title {
+
+  
+  display: block;
+
+  overflow: hidden;
+
+  color: $text-primary;
+
+  font-size: $font-sm;
+
+  font-weight: $fw-medium;
+
+  line-height: 1.4;
+
+  text-overflow: ellipsis;
+
+  white-space: nowrap;
+  
+
+}
+
+.store-product__meta {
+
+  
+  display: flex;
+
+  align-items: center;
+
+  gap: $space-sm;
+
+  margin-top: 3px;
+  
+
+}
+
+.store-product__price {
+
+  
+  color: $text-secondary;
+
+  font-size: $font-xs;
+  
+
+}
+
+.store-product__stock {
+
+  
+  color: $success;
+
+  font-size: $font-xs;
+  
+
+}
+
+/* ==========================================
+Panel Footer
+========================================== */
+
+.store-panel__footer {
+
+  
+  display: flex;
+
+  flex-direction: column;
+
+  gap: $space-sm;
+
+  padding: $space-xl;
+
+  border-top: 1px solid $border;
+  
+
+}
+
+/* ==========================================
+Empty State
+========================================== */
+
+.store-panel--empty {
+
+  
+  align-items: center;
+
+  justify-content: center;
+  
+
+}
+
+.store-panel__empty {
+
+  
+  display: flex;
+
+  flex-direction: column;
+
+  align-items: center;
+
+  justify-content: center;
+
+  min-height: 300px;
+
+  padding: $space-xl;
+
+  color: $text-muted;
+
+  text-align: center;
+  
+
+}
+
+.store-panel__empty-icon {
+
+  
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  width: 56px;
+
+  height: 56px;
+
+  margin-bottom: $space-lg;
+
+  color: $text-muted;
+
+  background: $surface;
+
+  border: 1px solid $border;
+
+  border-radius: 50%;
+  
+
+}
+
+/* ==========================================
+Map Loading
+========================================== */
+
+.stores-map.is-loading {
+
+  
+  .stores-map__map::after {
+
+  content: "";
+
+  position: absolute;
+
+  inset: 0;
+
+  z-index: 100;
+
+  background: rgba($background, .45);
+
+  backdrop-filter: blur(4px);
+
+  -webkit-backdrop-filter: blur(4px);
+
+}
+  
+
+}
+
+/* ==========================================
+Map Legend
+========================================== */
+
+.stores-map__legend {
+
+  
+  position: absolute;
+
+  right: $space-lg;
+
+  bottom: $space-lg;
+
+  z-index: 20;
+
+  display: flex;
+
+  align-items: center;
+
+  gap: $space-lg;
+
+  padding:
+          $space-sm
+          $space-md;
+
+  color: $text-secondary;
+
+  background: rgba(15, 17, 23, .78);
+
+  border: 1px solid $border;
+
+  border-radius: $radius-md;
+
+  box-shadow: $shadow-md;
+
+  backdrop-filter: blur($blur);
+
+  -webkit-backdrop-filter: blur($blur);
+
+  font-size: $font-xs;
+  
+
+}
+
+.map-legend__item {
+
+  
+  display: flex;
+
+  align-items: center;
+
+  gap: $space-xs;
+  
+
+}
+
+.map-legend__dot {
+
+  
+  width: 7px;
+
+  height: 7px;
+
+  border-radius: 50%;
+  
+
+}
+
+.map-legend__dot--open {
+
+  
+  background: $success;
+  
+
+}
+
+.map-legend__dot--closed {
+
+  
+  background: $danger;
+  
+
+}
+
+/* ==========================================
+Light Theme
+========================================== */
+
+[data-theme="light"] {
+
+  
+  .stores-map {
+
+  background: $white;
+
+}
+
+  .stores-map__panel {
+
+    background: #ffffff;
+
+  }
+
+  .map-control,
+  .stores-map__legend {
+
+    color: #27272a;
+
+    background: rgba(255, 255, 255, .88);
+
+    border-color: rgba(0, 0, 0, .08);
+
+  }
+
+  .map-control:hover {
+
+    background: #f4f4f5;
+
+  }
+
+  .store-marker {
+
+    border-color: #ffffff;
+
+  }
+  
+
+}
+
+/* ==========================================
+Tablet
+========================================== */
+
+@media (max-width: $tablet) {
+
+  
+  .stores-map {
+
+  grid-template-columns: 1fr;
+
+}
+
+  .stores-map__map {
+
+    min-height: 520px;
+
+  }
+
+  .stores-map__panel {
+
+    min-height: auto;
+
+    border-top: 1px solid $border;
+
+    border-left: 0;
+
+  }
+
+  .store-panel__content {
+
+    max-height: 520px;
+
+  }
+  
+
+}
+
+/* ==========================================
+Mobile
+========================================== */
+
+@media (max-width: $mobile) {
+
+  
+  .stores-map {
+
+  border-radius: $radius-lg;
+
+}
+
+  .stores-map__map {
+
+    min-height: 420px;
+
+  }
+
+  .stores-map__controls {
+
+    top: $space-md;
+
+    left: $space-md;
+
+  }
+
+  .stores-map__search {
+
+    top: $space-md;
+
+    right: $space-md;
+
+    left: 68px;
+
+  }
+
+  .map-control {
+
+    width: 40px;
+
+    height: 40px;
+
+  }
+
+  .stores-map__legend {
+
+    right: $space-md;
+
+    bottom: $space-md;
+
+  }
+
+  .store-panel__header,
+  .store-panel__content,
+  .store-panel__footer {
+
+    padding: $space-lg;
+
+  }
+  
+
+}
+
+/* ==========================================
+Small Mobile
+========================================== */
+
+@media (max-width: $mobile-small) {
+
+  
+  .stores-map__map {
+
+  min-height: 360px;
+
+}
+
+  .stores-map__legend {
+
+    display: none;
+
+  }
+
+  .stores-map__search {
+
+    left: $space-md;
+
+    max-width: none;
+
+  }
+
+  .store-panel__title {
+
+    font-size: $font-lg;
+
+  }
+  
+
+}

@@ -1,0 +1,411 @@
+@use "../variables" as *;
+@use "../mixins" as *;
+
+/* ==========================================================
+ОБЛАКО_13
+Footer
+========================================================== */
+
+.footer {
+
+  
+  position: relative;
+
+  padding: $space-4xl 0 $space-xl;
+
+  background: $background-secondary;
+
+  border-top: 1px solid $border;
+  
+
+}
+
+/* ==========================================
+Container
+========================================== */
+
+.footer__container {
+
+  
+  @include container;
+  
+
+}
+
+/* ==========================================
+Top
+========================================== */
+
+.footer__top {
+
+  
+  display: grid;
+
+  grid-template-columns:
+    minmax(240px, 1.5fr)
+    repeat(3, minmax(160px, 1fr));
+
+  gap: $space-3xl;
+
+  padding-bottom: $space-3xl;
+  
+
+}
+
+/* ==========================================
+Brand
+========================================== */
+
+.footer__brand {
+
+  
+  max-width: 320px;
+  
+
+}
+
+.footer__logo {
+
+  
+  display: inline-block;
+
+  color: $text-primary;
+
+  font-size: $font-2xl;
+
+  font-weight: $fw-bold;
+
+  letter-spacing: -0.04em;
+
+  transition: color $transition;
+
+  &:hover {
+
+    color: $primary;
+
+  }
+  
+
+}
+
+.footer__description {
+
+  
+  max-width: 280px;
+
+  margin-top: $space-md;
+
+  color: $text-muted;
+
+  font-size: $font-sm;
+
+  line-height: 1.7;
+  
+
+}
+
+/* ==========================================
+Columns
+========================================== */
+
+.footer__column {
+
+  
+  display: flex;
+
+  flex-direction: column;
+  
+
+}
+
+.footer__title {
+
+  
+  margin-bottom: $space-lg;
+
+  color: $text-primary;
+
+  font-size: $font-sm;
+
+  font-weight: $fw-semibold;
+  
+
+}
+
+/* ==========================================
+Navigation
+========================================== */
+
+.footer__nav {
+
+  
+  display: flex;
+
+  flex-direction: column;
+
+  align-items: flex-start;
+
+  gap: $space-sm;
+  
+
+}
+
+.footer__link {
+
+  
+  position: relative;
+
+  display: inline-block;
+
+  color: $text-muted;
+
+  font-size: $font-sm;
+
+  line-height: 1.5;
+
+  transition:
+          color $transition,
+          transform $transition;
+
+  &:hover {
+
+    color: $text-primary;
+
+    transform: translateX(3px);
+
+  }
+  
+
+}
+
+/* ==========================================
+Contacts
+========================================== */
+
+.footer__contacts {
+
+  
+  display: flex;
+
+  flex-direction: column;
+
+  align-items: flex-start;
+
+  gap: $space-sm;
+  
+
+}
+
+.footer__contact {
+
+  
+  color: $text-muted;
+
+  font-size: $font-sm;
+
+  line-height: 1.5;
+
+  transition: color $transition;
+  
+
+}
+
+a.footer__contact:hover {
+
+  
+  color: $primary;
+  
+
+}
+
+/* ==========================================
+Bottom
+========================================== */
+
+.footer__bottom {
+
+  
+  display: flex;
+
+  align-items: center;
+
+  justify-content: space-between;
+
+  gap: $space-lg;
+
+  padding-top: $space-lg;
+
+  border-top: 1px solid $border;
+  
+
+}
+
+.footer__copyright {
+
+  
+  color: $text-muted;
+
+  font-size: $font-xs;
+  
+
+}
+
+.footer__legal {
+
+  
+  display: flex;
+
+  align-items: center;
+
+  gap: $space-lg;
+  
+
+}
+
+.footer__legal-link {
+
+  
+  color: $text-muted;
+
+  font-size: $font-xs;
+
+  transition: color $transition;
+
+  &:hover {
+
+    color: $text-primary;
+
+  }
+  
+
+}
+
+/* ==========================================
+Laptop
+========================================== */
+
+@include laptop {
+
+  
+  .footer__top {
+
+  grid-template-columns:
+        1.5fr
+        repeat(3, 1fr);
+
+  gap: $space-xl;
+
+}
+  
+
+}
+
+/* ==========================================
+Tablet
+========================================== */
+
+@include tablet {
+
+  
+  .footer {
+
+  padding-top: $space-3xl;
+
+}
+
+  .footer__top {
+
+    grid-template-columns: repeat(2, 1fr);
+
+    gap: $space-2xl;
+
+  }
+
+  .footer__brand {
+
+    max-width: 360px;
+
+  }
+  
+
+}
+
+/* ==========================================
+Mobile
+========================================== */
+
+@include mobile {
+
+  
+  .footer {
+
+  padding: $space-3xl 0 $space-lg;
+
+}
+
+  .footer__top {
+
+    grid-template-columns: 1fr;
+
+    gap: $space-2xl;
+
+    padding-bottom: $space-2xl;
+
+  }
+
+  .footer__brand {
+
+    max-width: 100%;
+
+  }
+
+  .footer__description {
+
+    max-width: 360px;
+
+  }
+
+  .footer__bottom {
+
+    flex-direction: column;
+
+    align-items: flex-start;
+
+    gap: $space-md;
+
+  }
+
+  .footer__legal {
+
+    flex-direction: column;
+
+    align-items: flex-start;
+
+    gap: $space-xs;
+
+  }
+  
+
+}
+
+/* ==========================================
+Small Mobile
+========================================== */
+
+@include mobile-small {
+
+  
+  .footer__logo {
+
+  font-size: $font-xl;
+
+}
+
+  .footer__title {
+
+    margin-bottom: $space-md;
+
+  }
+  
+
+}

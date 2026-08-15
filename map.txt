@@ -1,0 +1,89 @@
+1. scss/_variables.scss
+2. scss/_mixins.scss
+3. scss/base/_reset.scss
+4. scss/base/_fonts.scss
+5. scss/base/_global.scss
+6. scss/main.scss
+
+────────────────────────────
+
+7. js/components.js
+8. js/common.js
+
+────────────────────────────
+
+9. components/header.html
+10. scss/layout/_header.scss
+11. Проверка Header
+
+────────────────────────────
+
+12. components/footer.html
+13. scss/layout/_footer.scss
+14. Проверка Footer
+
+────────────────────────────
+
+15. pages/home.html
+16. scss/pages/_home.scss
+17. js/home.js
+18. Проверка главной
+
+────────────────────────────
+
+19. components/category-card.html
+20. components/product-card.html
+21. scss/components/_cards.scss
+22. Проверка карточек
+
+────────────────────────────
+
+23. components/product-slider.html
+24. scss/components/_slider.scss
+25. Проверка слайдера
+
+────────────────────────────
+
+26. scss/components/_buttons.scss
+27. scss/components/_forms.scss
+28. scss/components/_search.scss
+29. scss/components/_modal.scss
+30. scss/components/_filters.scss
+31. scss/components/_map.scss
+
+────────────────────────────
+
+32. pages/catalog.html
+33. scss/pages/_catalog.scss
+34. js/catalog.js
+
+────────────────────────────
+
+35. pages/product.html
+36. scss/pages/_product.scss
+37. js/product.js
+
+────────────────────────────
+
+38. pages/stores.html
+39. scss/pages/_stores.scss
+40. js/stores.js
+
+────────────────────────────
+
+41. pages/favorites.html
+42. scss/pages/_favorites.scss
+43. js/favorites.js
+
+────────────────────────────
+
+44. js/api.js
+45. js/search.js
+
+────────────────────────────
+
+46. Адаптивность всех страниц
+47. Анимации
+48. Оптимизация
+49. Подключение API МойСклад
+50. Финальное тестирование
